@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Component Library — Personal School</title>
+<style>
+  /* ============ base ============ */
+  :root{
+    --ink:#1a2333; --muted:#5b6577; --bg:#f7f8fa; --card:#ffffff;
+    --line:#e3e7ee; --accent:#2f6fed; --accent-soft:#e8f0fe;
+    --good:#1a7f4b; --good-soft:#e6f4ec; --bad:#c23934; --bad-soft:#fdecea;
+    --warn:#8a6100; --warn-soft:#fff7e0; --code-bg:#12161f; --code-ink:#d8dee9;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  main{max-width:720px;margin:0 auto;padding:2rem 1.25rem 5rem}
+  h1{font-size:1.9rem;line-height:1.25;margin:.2rem 0 .4rem}
+  h2{font-size:1.35rem;margin:2.4rem 0 .6rem;padding-top:1rem;border-top:1px solid var(--line)}
+  h3{font-size:1.05rem;margin:1.4rem 0 .4rem}
+  p{margin:.6rem 0}
+  .kicker{color:var(--muted);font-size:.85rem;text-transform:uppercase;letter-spacing:.08em}
+  .lede{color:var(--muted);font-size:1.05rem}
+  a{color:var(--accent)}
+  .scroll{overflow-x:auto}
+  svg{max-width:100%;height:auto;display:block}
+
+  /* table of contents */
+  nav.toc{background:var(--card);border:1px solid var(--line);border-radius:10px;
+    padding:.9rem 1.1rem;margin:1.2rem 0;font-size:.95rem}
+  nav.toc ol{margin:.3rem 0 0;padding-left:1.2rem}
+
+  /* callouts */
+  .callout{border-radius:10px;padding:.85rem 1.1rem;margin:1rem 0;border:1px solid}
+  .callout.mistake{background:var(--warn-soft);border-color:#eadaa2}
+  .callout.mistake::before{content:"⚠ Common mistake";display:block;font-weight:600;
+    color:var(--warn);font-size:.85rem;margin-bottom:.25rem}
+  .callout.key{background:var(--accent-soft);border-color:#c8daf9}
+  .callout.key::before{content:"★ Key idea";display:block;font-weight:600;
+    color:var(--accent);font-size:.85rem;margin-bottom:.25rem}
+
+  /* code */
+  pre{background:var(--code-bg);color:var(--code-ink);border-radius:10px;
+    padding:1rem 1.1rem;overflow-x:auto;font-size:.88rem;line-height:1.55}
+  code{font-family:ui-monospace,Consolas,monospace}
+  p code,li code{background:#e9ecf2;border-radius:4px;padding:.08em .35em;font-size:.85em}
+  .tok-k{color:#8ab4ff}.tok-s{color:#a3d9a5}.tok-c{color:#7b8496;font-style:italic}
+  .tok-n{color:#f2c68a}
+
+  /* ============ quiz: instant-feedback self-check ============ */
+  .quiz{background:var(--card);border:1px solid var(--line);border-radius:10px;
+    padding:1rem 1.1rem;margin:1.1rem 0}
+  .quiz-q{font-weight:600;margin:.1rem 0 .7rem}
+  .quiz-opt{display:block;width:100%;text-align:left;margin:.35rem 0;padding:.55rem .8rem;
+    border:1px solid var(--line);border-radius:8px;background:var(--bg);
+    font:inherit;color:inherit;cursor:pointer}
+  .quiz-opt:hover{border-color:var(--accent)}
+  .quiz-opt.right{background:var(--good-soft);border-color:var(--good)}
+  .quiz-opt.wrong{background:var(--bad-soft);border-color:var(--bad)}
+  .quiz-opt:disabled{cursor:default;opacity:.85}
+  .quiz-fb{border-radius:8px;padding:.5rem .8rem;font-size:.92rem;margin:.6rem 0 0}
+  .quiz-fb.ok{background:var(--good-soft);color:var(--good)}
+  .quiz-fb.no{background:var(--bad-soft);color:var(--bad)}
+
+  /* ============ step-through worked example ============ */
+  .steps{background:var(--card);border:1px solid var(--line);border-radius:10px;
+    padding:1rem 1.1rem;margin:1.1rem 0}
+  .steps .step{display:none;min-height:3rem}
+  .steps .step.on{display:block}
+  .steps-nav{display:flex;align-items:center;gap:.8rem;margin-top:.8rem;
+    padding-top:.7rem;border-top:1px solid var(--line)}
+  .steps-nav button{font:inherit;padding:.35rem .9rem;border-radius:8px;cursor:pointer;
+    border:1px solid var(--line);background:var(--bg)}
+  .steps-nav button:disabled{opacity:.4;cursor:default}
+  .steps-nav .pos{color:var(--muted);font-size:.9rem;margin-left:auto}
+
+  /* ============ flip cards ============ */
+  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));
+    gap:.7rem;margin:1.1rem 0}
+  .card{position:relative;min-height:100px;border:0;background:none;padding:0;
+    cursor:pointer;font:inherit;perspective:600px}
+  .card .face{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    text-align:center;padding:.6rem;border-radius:10px;border:1px solid var(--line);
+    backface-visibility:hidden;transition:transform .4s}
+  .card .front{background:var(--card);font-weight:600}
+  .card .back{background:var(--accent-soft);transform:rotateY(180deg);font-size:.88rem}
+  .card.flip .front{transform:rotateY(180deg)}
+  .card.flip .back{transform:rotateY(0)}
+
+  /* ============ hints & checklist ============ */
+  details.hint{margin:.5rem 0;border:1px dashed var(--line);border-radius:8px;padding:.45rem .8rem}
+  details.hint summary{cursor:pointer;color:var(--accent);font-size:.92rem}
+  .check{display:flex;gap:.6rem;align-items:baseline;background:var(--card);
+    border:1px solid var(--line);border-radius:8px;padding:.55rem .8rem;margin:.4rem 0;cursor:pointer}
+  .check input{transform:translateY(1px)}
+  .check:has(input:checked){background:var(--good-soft);border-color:var(--good)}
+
+  /* ============ slider-driven visual ============ */
+  .viz{background:var(--card);border:1px solid var(--line);border-radius:10px;
+    padding:1rem 1.1rem;margin:1.1rem 0}
+  .viz label{display:flex;gap:.8rem;align-items:center;font-size:.92rem;margin-bottom:.6rem}
+  .viz input[type=range]{flex:1}
+  .viz output{font-variant-numeric:tabular-nums;font-weight:600;min-width:4.5ch}
+
+  /* results bar */
+  .results{position:sticky;bottom:0;margin-top:3rem;background:var(--card);
+    border:1px solid var(--line);border-radius:12px;padding:.8rem 1.1rem;
+    display:flex;gap:1rem;align-items:center;box-shadow:0 -4px 16px rgba(20,30,50,.06)}
+  .results .stat{font-size:.9rem;color:var(--muted)}
+  .results button{margin-left:auto;font:inherit;font-weight:600;color:#fff;
+    background:var(--accent);border:0;border-radius:8px;padding:.5rem 1rem;cursor:pointer}
+  .results button.done{background:var(--good)}
+
+  footer{color:var(--muted);font-size:.85rem;margin-top:2rem;text-align:center}
+
+  @media print{
+    nav.toc,.results,.steps-nav{display:none}
+    .steps .step{display:block;border-bottom:1px dashed var(--line);padding:.4rem 0}
+    body{background:#fff}
+  }
+</style>
+</head>
+<body>
+<main>
+  <p class="kicker">Personal School · Component Library</p>
+  <h1>Interactive lesson components</h1>
+  <p class="lede">This page is both the spec and a live demo. Every component below
+  works — click around. Lesson pages copy this file's <code>&lt;style&gt;</code> and
+  <code>&lt;script&gt;</code> blocks and use these patterns.</p>
+
+  <nav class="toc"><strong>On this page</strong>
+    <ol>
+      <li><a href="#quiz">Self-check quiz</a></li>
+      <li><a href="#steps">Step-through worked example</a></li>
+      <li><a href="#cards">Flip cards</a></li>
+      <li><a href="#viz">Slider-driven visual</a></li>
+      <li><a href="#exercises">Exercise checklist & hints</a></li>
+    </ol>
+  </nav>
+
+  <h2 id="quiz">1 · Self-check quiz</h2>
+  <p>Instant feedback, records whether the first try was right. Wrong answers show an
+  explanation and let you retry.</p>
+
+  <div class="quiz" data-quiz="demo-q1">
+    <p class="quiz-q">Demo: which answer is correct?</p>
+    <button class="quiz-opt" data-x="Not this one — notice the feedback explains why.">A wrong option</button>
+    <button class="quiz-opt" data-correct data-x="Exactly — and the explanation reinforces why.">The right option</button>
+    <button class="quiz-opt" data-x="Also wrong — you can retry until you get it.">Another wrong option</button>
+    <p class="quiz-fb" hidden></p>
+  </div>
+
+  <h2 id="steps">2 · Step-through worked example</h2>
+  <p>One step at a time — the reader predicts what comes next before clicking.</p>
+
+  <div class="steps">
+    <div class="step on"><strong>Step 1.</strong> State the problem. (Each step can hold text, code, or an SVG diagram.)</div>
+    <div class="step"><strong>Step 2.</strong> Do the first operation, showing the reasoning.</div>
+    <div class="step"><strong>Step 3.</strong> Arrive at the result, and sanity-check it.</div>
+    <div class="steps-nav">
+      <button class="prev">← Back</button>
+      <button class="next">Next →</button>
+      <span class="pos"></span>
+    </div>
+  </div>
+
+  <h2 id="cards">3 · Flip cards</h2>
+  <p>For vocabulary and definitions. Click to flip.</p>
+
+  <div class="cards">
+    <button class="card"><span class="face front">Term</span><span class="face back">Its definition appears on the back.</span></button>
+    <button class="card"><span class="face front">Another term</span><span class="face back">Short and memorable beats complete.</span></button>
+  </div>
+
+  <h2 id="viz">4 · Slider-driven visual</h2>
+  <p>For anything quantitative: the reader moves a slider and <em>sees</em> the
+  relationship. This demo shows compound growth — the pattern is a range input
+  whose <code>input</code> event redraws an inline SVG.</p>
+
+  <div class="viz" id="growth-demo">
+    <label>Rate: <input type="range" min="1" max="15" value="7"> <output>7%</output></label>
+    <svg viewBox="0 0 640 200" role="img" aria-label="Bar chart of growth over 10 years"></svg>
+  </div>
+
+  <h2 id="exercises">5 · Exercise checklist & hints</h2>
+  <p>Checked state persists (localStorage) and is included in the results you send
+  back to the teacher. Hints are click-to-reveal; answers are never on the page.</p>
+
+  <label class="check"><input type="checkbox" data-id="demo-ex1"> Exercise 1 — try the easy one first.</label>
+  <details class="hint"><summary>Hint for exercise 1</summary>A nudge, not the answer.</details>
+  <label class="check"><input type="checkbox" data-id="demo-ex2"> Exercise 2 — the harder one.</label>
+
+  <div class="results">
+    <span class="stat" id="stat"></span>
+    <button id="copy-results">Copy results for teacher</button>
+  </div>
+
+  <footer>Personal School · component library · keep this file as the single source for styles &amp; scripts</footer>
+</main>
+
+<script>
+/* ============ shared lesson runtime ============ */
+(function(){
+  var KEY = "school:" + location.pathname;
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e) {}
+  state.quiz = state.quiz || {};    // id -> {tries, firstTry}
+  state.checks = state.checks || {}; // id -> true
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} updateStat(); }
+
+  /* --- quiz --- */
+  document.querySelectorAll(".quiz").forEach(function(q){
+    var id = q.dataset.quiz, fb = q.querySelector(".quiz-fb");
+    var rec = state.quiz[id] = state.quiz[id] || {tries:0, firstTry:null};
+    q.querySelectorAll(".quiz-opt").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        if (q.dataset.done) return;
+        rec.tries++;
+        var ok = btn.hasAttribute("data-correct");
+        if (rec.firstTry === null) rec.firstTry = ok;
+        btn.classList.add(ok ? "right" : "wrong");
+        fb.hidden = false;
+        fb.className = "quiz-fb " + (ok ? "ok" : "no");
+        fb.textContent = (ok ? "✓ " : "✗ ") + (btn.dataset.x || (ok ? "Correct." : "Not quite — try again."));
+        if (ok) { q.dataset.done = "1"; q.querySelectorAll(".quiz-opt").forEach(function(b){ b.disabled = true; }); }
+        save();
+      });
+    });
+  });
+
+  /* --- step-through --- */
+  document.querySelectorAll(".steps").forEach(function(s){
+    var steps = s.querySelectorAll(".step"), i = 0;
+    var prev = s.querySelector(".prev"), next = s.querySelector(".next"), pos = s.querySelector(".pos");
+    function show(){
+      steps.forEach(function(st, j){ st.classList.toggle("on", j === i); });
+      prev.disabled = i === 0; next.disabled = i === steps.length - 1;
+      pos.textContent = (i + 1) + " / " + steps.length;
+    }
+    prev.addEventListener("click", function(){ if (i > 0) { i--; show(); } });
+    next.addEventListener("click", function(){ if (i < steps.length - 1) { i++; show(); } });
+    show();
+  });
+
+  /* --- flip cards --- */
+  document.querySelectorAll(".card").forEach(function(c){
+    c.addEventListener("click", function(){ c.classList.toggle("flip"); });
+  });
+
+  /* --- checklist (persisted) --- */
+  document.querySelectorAll(".check input[data-id]").forEach(function(cb){
+    cb.checked = !!state.checks[cb.dataset.id];
+    cb.addEventListener("change", function(){
+      if (cb.checked) state.checks[cb.dataset.id] = true;
+      else delete state.checks[cb.dataset.id];
+      save();
+    });
+  });
+
+  /* --- results --- */
+  var stat = document.getElementById("stat");
+  function summary(){
+    var qs = Object.keys(state.quiz), first = 0, answered = 0;
+    qs.forEach(function(k){
+      if (state.quiz[k].tries > 0) { answered++; if (state.quiz[k].firstTry) first++; }
+    });
+    return { page: document.title, date: new Date().toISOString().slice(0,10),
+             quizzes: {answered: answered, total: qs.length, firstTry: first},
+             detail: state.quiz, exercisesChecked: Object.keys(state.checks) };
+  }
+  function updateStat(){
+    if (!stat) return;
+    var s = summary();
+    stat.textContent = "Self-checks: " + s.quizzes.answered + "/" + s.quizzes.total +
+      " answered, " + s.quizzes.firstTry + " right first try · Exercises checked: " +
+      s.exercisesChecked.length;
+  }
+  var btn = document.getElementById("copy-results");
+  if (btn) btn.addEventListener("click", function(){
+    var text = "SCHOOL-RESULTS " + JSON.stringify(summary());
+    function done(){ btn.textContent = "Copied — paste it to your teacher"; btn.classList.add("done");
+      setTimeout(function(){ btn.textContent = "Copy results for teacher"; btn.classList.remove("done"); }, 3000); }
+    if (navigator.clipboard && navigator.clipboard.writeText)
+      navigator.clipboard.writeText(text).then(done, function(){ window.prompt("Copy this:", text); });
+    else window.prompt("Copy this:", text);
+  });
+  updateStat();
+
+  /* --- demo slider viz (replace with lesson-specific visuals) --- */
+  var viz = document.getElementById("growth-demo");
+  if (viz) {
+    var slider = viz.querySelector("input"), out = viz.querySelector("output"), svg = viz.querySelector("svg");
+    function draw(){
+      var r = +slider.value; out.textContent = r + "%";
+      var bars = "", max = Math.pow(1 + 15/100, 10) * 100;
+      for (var y = 0; y <= 10; y++) {
+        var v = Math.pow(1 + r/100, y) * 100, h = v / max * 160;
+        bars += '<rect x="' + (30 + y*56) + '" y="' + (180 - h) + '" width="40" height="' + h +
+          '" rx="4" fill="#2f6fed" opacity="' + (0.45 + y*0.05) + '"></rect>' +
+          '<text x="' + (50 + y*56) + '" y="196" font-size="11" text-anchor="middle" fill="#5b6577">' + y + 'y</text>';
+      }
+      svg.innerHTML = bars + '<text x="30" y="14" font-size="12" fill="#5b6577">$100 growing at ' +
+        r + '%/yr → $' + Math.round(Math.pow(1 + r/100, 10) * 100) + ' after 10 years</text>';
+    }
+    slider.addEventListener("input", draw); draw();
+  }
+})();
+</script>
+</body>
+</html>
